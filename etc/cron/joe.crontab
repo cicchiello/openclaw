@@ -1,0 +1,13 @@
+# m h  dom mon dow   command
+30 2 * * * /home/joe/portfolio_analysis/bin/analyze.sh /mnt/openclaw/portfolio_analysis /mnt/openclaw/quicken_exports >> /home/joe/logs/analyze.log 2>&1
+
+00 2 * * 2-6 /home/joe/surro/surro_check.bsh >> /home/joe/surro/surro_check.log
+
+15 * * * * /home/joe/bin/pinger.bsh
+30 * * * * /home/joe/bin/pinger.bsh
+45 * * * * /home/joe/bin/pinger.bsh
+0 * * * * /home/joe/bin/pinger.bsh
+
+*/5 * * * * /home/joe/bin/crash-diag.bsh
+
+* * * * * (date; /usr/sbin/iw dev wlan0 link) >> /home/joe/logs/wifi-link.log 2>&1

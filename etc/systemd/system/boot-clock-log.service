@@ -1,0 +1,12 @@
+[Unit]
+Description=Log clock state at boot
+After=time-sync.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=joe
+ExecStart=/bin/bash -c 'echo "=== boot $(date -Is) ===" >> /home/joe/logs/boot-clock.log; timedatectl status >> /home/joe/logs/boot-clock.log 2>&1'
+
+[Install]
+WantedBy=multi-user.target
