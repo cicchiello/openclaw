@@ -1,0 +1,7 @@
+[Unit]
+Description=Recover Wi-Fi when the router stops answering
+Documentation=file:///home/joe/workspace/openclaw/INCIDENTS.md
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/wifi-watchdog.sh
